@@ -1,0 +1,59 @@
+EMPLOYMENT AGREEMENT
+(Sample document generated for demonstration purposes only)
+
+This Employment Agreement ("Agreement") is made between Northbridge Analytics (Pvt.) Ltd.
+("Company") and the employee named in the appointment letter ("Employee").
+
+1. POSITION AND DUTIES
+The Employee shall be employed as a Software Engineer, reporting to the Head of Engineering.
+The Employee shall perform such duties as are customarily associated with this position and
+such other duties as may reasonably be assigned by the Company from time to time.
+
+2. PROBATION PERIOD
+The Employee shall serve a probation period of three (3) months from the date of joining.
+During the probation period, either party may terminate this Agreement by giving seven (7)
+days' written notice, without assigning any reason. Upon successful completion of probation,
+the Employee's employment shall be confirmed in writing.
+
+3. COMPENSATION
+The Company shall pay the Employee a gross monthly salary as specified in the appointment
+letter, payable by the last working day of each calendar month, subject to applicable
+withholding tax deductions under the Income Tax Ordinance and any other statutory deductions.
+
+4. WORKING HOURS AND LEAVE
+The standard working hours are 9:00 AM to 6:00 PM, Monday through Friday. The Employee shall
+be entitled to twenty (20) days of annual leave, ten (10) days of casual leave, and eight (8)
+days of sick leave per calendar year, in accordance with the Company's leave policy and
+applicable provincial labour laws.
+
+5. CONFIDENTIALITY
+The Employee agrees not to disclose, during or after employment, any confidential business
+information, trade secrets, client data, or proprietary software developed during the course
+of employment. This obligation survives termination of employment indefinitely with respect
+to trade secrets.
+
+6. INTELLECTUAL PROPERTY
+All work product, inventions, code, and other intellectual property created by the Employee
+in the course of employment shall be the sole and exclusive property of the Company. The
+Employee hereby assigns all rights, title, and interest in such work product to the Company.
+
+7. TERMINATION
+After confirmation, either party may terminate this Agreement by giving thirty (30) days'
+written notice, or payment in lieu of notice. The Company may terminate the Employee's
+employment immediately for cause, including but not limited to gross misconduct, breach of
+confidentiality, or repeated unsatisfactory performance following a documented warning.
+
+8. NON-SOLICITATION
+For a period of twelve (12) months following termination of employment, the Employee shall
+not directly or indirectly solicit any client or employee of the Company for the purpose of
+providing competing services.
+
+9. GOVERNING LAW
+This Agreement shall be governed by the laws of Pakistan, including applicable provisions of
+the relevant provincial Shops and Establishments Ordinance and the Industrial and Commercial
+Employment (Standing Orders) Ordinance, 1968, where applicable.
+
+10. ENTIRE AGREEMENT
+This Agreement, together with the appointment letter, constitutes the entire agreement
+between the parties regarding the Employee's employment and supersedes all prior
+understandings, whether written or oral.

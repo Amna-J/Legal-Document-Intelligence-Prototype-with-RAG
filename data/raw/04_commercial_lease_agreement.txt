@@ -1,0 +1,55 @@
+COMMERCIAL LEASE AGREEMENT
+(Sample document generated for demonstration purposes only)
+
+This Lease Agreement ("Lease") is made between M. Tariq Estates ("Landlord") and Northbridge
+Analytics (Pvt.) Ltd. ("Tenant") for the office premises situated at Plot 45, Gulberg III,
+Lahore ("Premises").
+
+1. TERM
+The term of this Lease shall be for a period of three (3) years, commencing on the Commencement
+Date, unless renewed or terminated earlier in accordance with this Lease.
+
+2. RENT
+The Tenant shall pay a monthly rent as specified in the schedule attached to this Lease,
+payable in advance on or before the 5th day of each calendar month. Rent shall be subject to
+an annual escalation of ten percent (10%) on each anniversary of the Commencement Date.
+
+3. SECURITY DEPOSIT
+The Tenant shall pay a security deposit equivalent to six (6) months' rent at the time of
+signing this Lease. The security deposit shall be refundable within thirty (30) days of
+vacating the Premises, subject to deduction for any unpaid dues or damage beyond normal wear
+and tear.
+
+4. USE OF PREMISES
+The Premises shall be used solely for lawful office and business purposes related to software
+development and data analytics services, and shall not be used for any purpose that violates
+applicable zoning regulations or creates a nuisance to neighboring occupants.
+
+5. MAINTENANCE AND REPAIRS
+The Landlord shall be responsible for structural repairs, including the roof, external walls,
+and common areas. The Tenant shall be responsible for the maintenance of interior fixtures,
+fittings, and any equipment installed by the Tenant.
+
+6. UTILITIES
+The Tenant shall be responsible for payment of electricity, internet, and gas charges directly
+to the respective utility providers based on sub-metered consumption. The Landlord shall bear
+the cost of common area maintenance charges, unless otherwise specified.
+
+7. ASSIGNMENT AND SUBLETTING
+The Tenant shall not assign this Lease or sublet the Premises, in whole or in part, without
+the prior written consent of the Landlord, which consent shall not be unreasonably withheld.
+
+8. TERMINATION
+Either party may terminate this Lease prior to the expiry of the term by giving ninety (90)
+days' prior written notice to the other party. In the event of early termination by the
+Tenant, the security deposit shall be forfeited to the extent of two (2) months' rent as
+early termination charges, unless otherwise agreed.
+
+9. DEFAULT
+If the Tenant fails to pay rent for two (2) consecutive months, the Landlord may, after
+providing fifteen (15) days' written notice to cure, terminate this Lease and take possession
+of the Premises in accordance with applicable law.
+
+10. GOVERNING LAW
+This Lease shall be governed by the laws of the Punjab, Pakistan, and any disputes shall be
+subject to the jurisdiction of the courts in Lahore.
