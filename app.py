@@ -133,9 +133,11 @@ with st.sidebar:
 
     st.divider()
     st.caption(
-        "**LLM answer generation:** set `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` "
-        "as an environment variable to enable generated answers. Without a key, "
-        "the app falls back to a transparent extractive mode so it still runs "
+        "**LLM answer generation:** set `GROQ_API_KEY` (free, no card needed -- "
+        "console.groq.com/keys -- currently the most reliable free option), "
+        "`GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, or `OPENAI_API_KEY` as an "
+        "environment variable to enable generated answers. Without a key, the "
+        "app falls back to a transparent extractive mode so it still runs "
         "end-to-end."
     )
 
@@ -165,11 +167,14 @@ retriever = Retriever(provider, store)
 
 col_q, col_k = st.columns([5, 1])
 with col_q:
-    question = st.text_input(
-        "Your question",
-        placeholder="e.g. How much notice is required to terminate the commercial lease?",
-        label_visibility="collapsed",
-    )
+    with st.form(key="question_form", clear_on_submit=False):
+        question_input = st.text_input(
+            "Your question",
+            placeholder="e.g. How much notice is required to terminate the commercial lease?",
+            label_visibility="collapsed",
+            key="question_text",
+        )
+        submitted = st.form_submit_button("Ask")
 with col_k:
     top_k = st.number_input("Top-k", min_value=1, max_value=10, value=TOP_K, label_visibility="collapsed")
 
@@ -180,7 +185,7 @@ example_questions = [
     "What happens if a registered person files their sales tax return late?",
     "What is the probation period for a new employee, and what notice applies during it?",
 ]
-st.caption("Try one of these, or type your own question above:")
+st.caption("Try one of these, or type your own question above and click **Ask**:")
 example_cols = st.columns(len(example_questions))
 clicked_example = None
 for c, q in zip(example_cols, example_questions):
@@ -188,7 +193,18 @@ for c, q in zip(example_cols, example_questions):
         if st.button(q, use_container_width=True, key=f"ex_{q}"):
             clicked_example = q
 
-final_question = clicked_example or question
+# Using an explicit form + submit button (rather than reacting to every
+# keystroke in a plain text_input) avoids a subtle Streamlit timing bug: a
+# bare text_input reruns the whole script on every change event, and on some
+# browsers a pasted value's rerun can race with a stale prior render, causing
+# the previous question's answer to flash back up. A submit button makes the
+# "ask" action explicit and atomic -- one click, one query, one answer.
+if clicked_example:
+    st.session_state["last_question"] = clicked_example
+elif submitted and question_input:
+    st.session_state["last_question"] = question_input
+
+final_question = st.session_state.get("last_question", "")
 
 if final_question:
     t0 = time.time()
@@ -197,8 +213,9 @@ if final_question:
         result = answer_question(final_question, retrieved)
     elapsed = time.time() - t0
 
-    mode_class = "mode-llm" if result.mode in ("anthropic", "openai") else "mode-extractive"
-    mode_label = {"anthropic": "Claude-generated", "openai": "GPT-generated",
+    mode_class = "mode-llm" if result.mode in ("gemini", "groq", "anthropic", "openai") else "mode-extractive"
+    mode_label = {"gemini": "Gemini-generated", "groq": "Groq-generated",
+                  "anthropic": "Claude-generated", "openai": "GPT-generated",
                   "extractive": "Extractive (no LLM key set)"}[result.mode]
 
     st.markdown(f"<span class='mode-pill {mode_class}'>{mode_label}</span> "

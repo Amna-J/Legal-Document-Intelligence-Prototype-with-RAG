@@ -39,11 +39,17 @@ EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME", "sentence-transformers/
 EMBEDDING_DIM_TFIDF = int(os.getenv("EMBEDDING_DIM_TFIDF", 384))  # SVD-reduced TF-IDF fallback dim
 
 # --- LLM answer generation ------------------------------------------------
-# Tries Anthropic first, then OpenAI, then falls back to a local extractive
-# answer built directly from the retrieved chunks (no external API needed).
+# Tries Gemini first (free tier via Google AI Studio), then Groq (also free,
+# no card required, and currently more reliable -- see README note on the
+# Gemini "AQ." key bug), then Anthropic, then OpenAI, then falls back to a
+# local extractive answer built directly from the retrieved chunks.
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
 MAX_CONTEXT_CHARS = int(os.getenv("MAX_CONTEXT_CHARS", 6000))

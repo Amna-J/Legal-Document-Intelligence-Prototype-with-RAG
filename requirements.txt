@@ -13,6 +13,7 @@ sentence-transformers==5.6.0
 # the extractive fallback in src/qa_engine.py)
 anthropic==0.116.0
 openai==2.44.0
+google-genai==2.10.0
 
 # Frontend
 streamlit==1.58.0

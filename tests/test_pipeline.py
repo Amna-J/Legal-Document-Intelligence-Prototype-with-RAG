@@ -101,7 +101,8 @@ def test_qa_engine_extractive_fallback_produces_grounded_answer():
     result = answer_question(question, retrieved)
 
     assert result.text.strip()
-    assert result.mode in ("anthropic", "openai", "extractive")
-    # in the no-API-key test environment this should be extractive
-    if result.mode == "extractive":
-        assert "five" in result.text.lower() or "5" in result.text
+    assert result.mode in ("gemini", "groq", "anthropic", "openai", "extractive")
+    # Whichever provider actually answered (including a real LLM, if a key is
+    # configured in .env), the answer should still correctly reflect the NDA's
+    # 5-year survival clause -- this checks grounding, not which mode fired.
+    assert "five" in result.text.lower() or "5" in result.text

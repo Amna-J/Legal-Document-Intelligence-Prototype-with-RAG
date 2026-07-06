@@ -3,9 +3,18 @@ Answer generation, grounded in retrieved chunks, with source citations.
 
 Provider chain (checked at call time so a key added mid-session works without
 restarting anything):
-  1. Anthropic (ANTHROPIC_API_KEY) - primary, uses Claude
-  2. OpenAI (OPENAI_API_KEY) - secondary
-  3. Extractive fallback - no external API needed at all
+  1. Gemini (GEMINI_API_KEY) - free tier via Google AI Studio, no card needed.
+     NOTE: as of ~June 2026 there is a known, currently-open bug on Google's
+     side where newly-issued "AQ."-prefixed AI Studio keys are rejected by
+     the Gemini API with a 401 ACCESS_TOKEN_TYPE_UNSUPPORTED error, affecting
+     many developers (see Google's AI Developer Forum). If Gemini calls fail
+     with that error, it's very likely this bug, not a problem with this code
+     or your key -- try Groq below instead in the meantime.
+  2. Groq (GROQ_API_KEY) - also free, no card required, OpenAI-compatible API,
+     currently reliable. Get a free key at console.groq.com/keys
+  3. Anthropic (ANTHROPIC_API_KEY) - paid, uses Claude
+  4. OpenAI (OPENAI_API_KEY) - paid
+  5. Extractive fallback - no external API needed at all
 
 The extractive fallback exists so the whole system is demonstrably runnable
 by an evaluator with zero API keys configured: it doesn't "generate" text in
@@ -21,7 +30,8 @@ from dataclasses import dataclass
 from typing import List
 
 from src.config import (
-    ANTHROPIC_API_KEY, OPENAI_API_KEY, ANTHROPIC_MODEL, OPENAI_MODEL, MAX_CONTEXT_CHARS,
+    GEMINI_API_KEY, GROQ_API_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY,
+    GEMINI_MODEL, GROQ_MODEL, ANTHROPIC_MODEL, OPENAI_MODEL, MAX_CONTEXT_CHARS,
 )
 from src.retriever import RetrievedChunk
 
@@ -55,6 +65,35 @@ def _build_context_block(retrieved: List[RetrievedChunk]) -> str:
         blocks.append(block)
         used_chars += len(block)
     return "\n\n".join(blocks)
+
+
+def _call_gemini(question: str, context: str) -> str:
+    from google import genai
+
+    client = genai.Client(api_key=GEMINI_API_KEY)
+    user_msg = f"Document excerpts:\n\n{context}\n\nQuestion: {question}"
+    response = client.models.generate_content(
+        model=GEMINI_MODEL,
+        contents=user_msg,
+        config={"system_instruction": SYSTEM_PROMPT, "max_output_tokens": 500},
+    )
+    return (response.text or "").strip()
+
+
+def _call_groq(question: str, context: str) -> str:
+    from openai import OpenAI  # Groq's API is OpenAI-compatible; same SDK, different base_url
+
+    client = OpenAI(api_key=GROQ_API_KEY, base_url="https://api.groq.com/openai/v1")
+    user_msg = f"Document excerpts:\n\n{context}\n\nQuestion: {question}"
+    response = client.chat.completions.create(
+        model=GROQ_MODEL,
+        max_tokens=500,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_msg},
+        ],
+    )
+    return response.choices[0].message.content.strip()
 
 
 def _call_anthropic(question: str, context: str) -> str:
@@ -139,6 +178,22 @@ def _extractive_answer(question: str, retrieved: List[RetrievedChunk]) -> str:
 
 def answer_question(question: str, retrieved: List[RetrievedChunk]) -> Answer:
     context = _build_context_block(retrieved) if retrieved else ""
+
+    if GEMINI_API_KEY:
+        try:
+            text = _call_gemini(question, context)
+            return Answer(text=text, mode="gemini")
+        except Exception as exc:  # noqa: BLE001
+            text = f"[Gemini call failed: {exc}]\n\n" + _extractive_answer(question, retrieved)
+            return Answer(text=text, mode="extractive")
+
+    if GROQ_API_KEY:
+        try:
+            text = _call_groq(question, context)
+            return Answer(text=text, mode="groq")
+        except Exception as exc:  # noqa: BLE001
+            text = f"[Groq call failed: {exc}]\n\n" + _extractive_answer(question, retrieved)
+            return Answer(text=text, mode="extractive")
 
     if ANTHROPIC_API_KEY:
         try:
